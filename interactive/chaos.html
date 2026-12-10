@@ -1,8 +1,6 @@
-cat << 'EOF' > run_3d.sh
 #!/bin/bash
 
 # Создаем HTML-файл с тяжелой 3D-графикой на чистом JS математическом движке
-cat << 'HTML_EOF' > index_3d.html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -187,6 +185,5 @@ HTML_EOF
 
 # Автоматически запускаем 3D-сцену в браузере смартфона
 termux-open index_3d.html
-EOF
 
 bash run_3d.sh

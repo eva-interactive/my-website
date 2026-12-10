@@ -1,8 +1,6 @@
-cat << 'EOF' > run_3d_explosion.sh
 #!/bin/bash
 
 # Создаем HTML-файл с интерактивным 3D взрывом частиц
-cat << 'HTML_EOF' > index_3d_explosion.html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -211,6 +209,5 @@ HTML_EOF
 
 # Запуск в браузере смартфона
 termux-open index_3d_explosion.html
-EOF
 
 bash run_3d_explosion.sh
