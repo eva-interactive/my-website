@@ -266,5 +266,61 @@
     </script>
 <script data-goatcounter="https://abyss-labs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><img src="https://donaldzou.dev" style="display:none;"/><img src="https://donaldzou.dev" style="display:none;"/>    <!-- Статистика GoatCounter -->
     <script data-goatcounter="https://goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<audio id="bg-music" preload="auto" loop></audio>
+
+<div id="music-panel" style="position: fixed; bottom: 55px; right: 20px; z-index: 9999; display: flex; align-items: center; gap: 6px;">
+  <button id="music-toggle" type="button" style="padding: 10px 14px; background: rgba(15, 25, 20, 0.85); color: #fff; border: 1px solid rgba(255, 215, 0, 0.6); border-radius: 25px; font-family: sans-serif; font-size: 14px; cursor: pointer;">🎵 Включить</button>
+  <button class="track-btn" data-index="0" type="button" style="width: 36px; height: 36px; background: #ffd700; color: #000; font-weight: bold; border: 1px solid rgba(255, 215, 0, 0.8); border-radius: 50%; font-family: sans-serif; font-size: 14px; cursor: pointer;">1</button>
+  <button class="track-btn" data-index="1" type="button" style="width: 36px; height: 36px; background: rgba(15, 25, 20, 0.85); color: #fff; font-weight: bold; border: 1px solid rgba(255, 215, 0, 0.6); border-radius: 50%; font-family: sans-serif; font-size: 14px; cursor: pointer;">2</button>
+  <button class="track-btn" data-index="2" type="button" style="width: 36px; height: 36px; background: rgba(15, 25, 20, 0.85); color: #fff; font-weight: bold; border: 1px solid rgba(255, 215, 0, 0.6); border-radius: 50%; font-family: sans-serif; font-size: 14px; cursor: pointer;">3</button>
+</div>
+
+<script>
+  const tracks = ['audio/galaxy1.mp3', 'audio/galaxy2.mp3', 'audio/galaxy3.mp3'];
+  let currentTrack = 0;
+
+  const music = document.getElementById('bg-music');
+  const toggleBtn = document.getElementById('music-toggle');
+  const trackBtns = document.querySelectorAll('.track-btn');
+
+  music.src = tracks[currentTrack];
+
+  function updateHighlight() {
+    trackBtns.forEach((btn, idx) => {
+      btn.style.background = idx === currentTrack ? '#ffd700' : 'rgba(15, 25, 20, 0.85)';
+      btn.style.color = idx === currentTrack ? '#000' : '#fff';
+    });
+  }
+
+  function togglePlay(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (music.paused) {
+      music.play();
+      toggleBtn.textContent = '⏸ Пауза';
+    } else {
+      music.pause();
+      toggleBtn.textContent = '🎵 Включить';
+    }
+  }
+
+  function selectTrack(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    currentTrack = Number(e.currentTarget.dataset.index);
+    music.src = tracks[currentTrack];
+    updateHighlight();
+    music.play();
+    toggleBtn.textContent = '⏸ Пауза';
+  }
+
+  toggleBtn.addEventListener('touchstart', togglePlay, { passive: false });
+  toggleBtn.addEventListener('mousedown', togglePlay);
+
+  trackBtns.forEach((btn) => {
+    btn.addEventListener('touchstart', selectTrack, { passive: false });
+    btn.addEventListener('mousedown', selectTrack);
+  });
+</script>
 </body>
 </html>
